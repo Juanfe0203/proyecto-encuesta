@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Login</title>
+
+<!-- 🎨 ESTILOS CSS -->
+<style>
+
+/* 🌈 Fondo general con degradado */
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+
+    /* 📌 Centra el formulario en toda la pantalla */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* 📦 Caja del login */
+.container {
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    width:300px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+/* 🧾 Título */
+h2 {
+    margin-bottom:20px;
+}
+
+/* ✏️ Campos de entrada */
+input {
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+/* 🔘 Botón de acceso */
+button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(90deg,#6a11cb,#2575fc);
+    color:white;
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 📦 CONTENEDOR PRINCIPAL DEL LOGIN -->
+<div class="container">
+
+<h2>Acceso a Resultados 🔐</h2>
+
+<!-- 👤 Campo usuario -->
+<input placeholder="Usuario">
+
+<!-- 🔒 Campo contraseña -->
+<input type="password" placeholder="Contraseña">
+
+<!-- 🚪 Botón de acceso -->
+<button onclick="entrar()">Entrar</button>
+
+</div>
+
+<!-- 🧠 JAVASCRIPT -->
+<script>
+
+// 🚪 FUNCIÓN DE ACCESO
+function entrar(){
+
+    // ⚠️ Este login no valida datos reales,
+    // simplemente redirige a la página de resultados
+
+    window.location.href = "resultados.html";
+}
+
+</script>
+
+</body>
+</html>

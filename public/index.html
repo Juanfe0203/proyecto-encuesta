@@ -1,0 +1,335 @@
+<!-- 📌 Estructura base del documento HTML -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Encuesta de Bebidas</title>
+
+<!-- 🎨 ESTILOS CSS (diseño de la interfaz) -->
+<style>
+
+/* 🌈 Fondo general con degradado */
+body {
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+}
+
+/* 📦 Contenedor principal de la encuesta */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* 🧾 Título */
+h1 {
+    text-align:center;
+    margin-bottom: 30px;
+}
+
+/* ❓ Cada pregunta del formulario */
+.pregunta {
+    margin-top:25px;
+}
+
+/* 🔘 Opciones en formato de grid */
+.opciones {
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+
+/* 🟦 Estilo de cada opción */
+.opciones label {
+    border:2px solid #ddd;
+    padding:12px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* 🚫 Oculta los radio buttons */
+.opciones input {
+    display:none;
+}
+
+/* ✅ Cuando una opción está seleccionada */
+.opciones input:checked + label {
+    background:#2575fc;
+    color:white;
+    border-color:#2575fc;
+}
+
+/* 🔘 Botones generales */
+button {
+    width:100%;
+    padding:15px;
+    margin-top:25px;
+    border:none;
+    border-radius:15px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* 📤 Botón de enviar */
+.enviar {
+    background: linear-gradient(90deg,#6a11cb,#2575fc);
+    color:white;
+}
+
+/* 🔐 Botón de resultados */
+.resultados {
+    background:#00c853;
+    color:white;
+}
+
+/* 🔔 Notificación tipo "toast" */
+#toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #00c853;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+    font-weight: bold;
+}
+
+/* 👀 Mostrar el toast */
+#toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 📦 CONTENEDOR PRINCIPAL -->
+<div class="container">
+
+<h1>Encuesta de Consumo de Bebidas</h1>
+
+<!-- 📋 FORMULARIO DE ENCUESTA -->
+<form id="form">
+
+<!-- 🥤 PREGUNTA 1 -->
+<div class="pregunta">
+<h3>1. ¿Cuál es tu bebida favorita?</h3>
+<div class="opciones">
+
+<input type="radio" name="bebida" value="Café" id="b1">
+<label for="b1">Café</label>
+
+<input type="radio" name="bebida" value="Té" id="b2">
+<label for="b2">Té</label>
+
+<input type="radio" name="bebida" value="Jugo" id="b3">
+<label for="b3">Jugo</label>
+
+<input type="radio" name="bebida" value="Gaseosa" id="b4">
+<label for="b4">Gaseosa</label>
+
+<input type="radio" name="bebida" value="Agua" id="b5">
+<label for="b5">Agua</label>
+
+<input type="radio" name="bebida" value="Energizante" id="b6">
+<label for="b6">Energizante</label>
+
+</div>
+</div>
+
+<!-- ⏰ PREGUNTA 2 -->
+<div class="pregunta">
+<h3>2. ¿Con qué frecuencia la consumes?</h3>
+<div class="opciones">
+
+<input type="radio" name="frecuencia" value="Diario" id="f1">
+<label for="f1">Diario</label>
+
+<input type="radio" name="frecuencia" value="Semanal" id="f2">
+<label for="f2">Semanal</label>
+
+<input type="radio" name="frecuencia" value="Ocasional" id="f3">
+<label for="f3">Ocasional</label>
+
+</div>
+</div>
+
+<!-- 🌞 PREGUNTA 3 -->
+<div class="pregunta">
+<h3>3. ¿En qué momento del día?</h3>
+<div class="opciones">
+
+<input type="radio" name="momento" value="Mañana" id="m1">
+<label for="m1">Mañana</label>
+
+<input type="radio" name="momento" value="Tarde" id="m2">
+<label for="m2">Tarde</label>
+
+<input type="radio" name="momento" value="Noche" id="m3">
+<label for="m3">Noche</label>
+
+</div>
+</div>
+
+<!-- 🎓 PREGUNTA 4 -->
+<div class="pregunta">
+<h3>4. Edad</h3>
+<div class="opciones">
+
+<input type="radio" name="edad" value="16-18" id="e1">
+<label for="e1">16-18</label>
+
+<input type="radio" name="edad" value="19-21" id="e2">
+<label for="e2">19-21</label>
+
+<input type="radio" name="edad" value="22-25" id="e3">
+<label for="e3">22-25</label>
+
+</div>
+</div>
+
+<!-- 💰 PREGUNTA 5 -->
+<div class="pregunta">
+<h3>5. Gasto por bebida</h3>
+<div class="opciones">
+
+<input type="radio" name="gasto" value="<3000" id="g1">
+<label for="g1">< $3000</label>
+
+<input type="radio" name="gasto" value="3000-6000" id="g2">
+<label for="g2">$3000 - $6000</label>
+
+<input type="radio" name="gasto" value=">6000" id="g3">
+<label for="g3">> $6000</label>
+
+</div>
+</div>
+
+<!-- 🎯 PREGUNTA 6 -->
+<div class="pregunta">
+<h3>6. Motivo</h3>
+<div class="opciones">
+
+<input type="radio" name="motivo" value="Energía" id="mo1">
+<label for="mo1">Energía</label>
+
+<input type="radio" name="motivo" value="Sabor" id="mo2">
+<label for="mo2">Sabor</label>
+
+<input type="radio" name="motivo" value="Costumbre" id="mo3">
+<label for="mo3">Costumbre</label>
+
+</div>
+</div>
+
+<!-- 🏫 PREGUNTA 7 -->
+<div class="pregunta">
+<h3>7. Área de estudio</h3>
+<div class="opciones">
+
+<input type="radio" name="area" value="Ingeniería" id="a1">
+<label for="a1">Ingeniería</label>
+
+<input type="radio" name="area" value="Economía" id="a2">
+<label for="a2">Economía</label>
+
+<input type="radio" name="area" value="Artes" id="a3">
+<label for="a3">Artes</label>
+
+</div>
+</div>
+
+<!-- 📤 BOTÓN ENVIAR -->
+<button class="enviar">Enviar</button>
+
+<!-- 🔐 BOTÓN PARA VER RESULTADOS -->
+<button type="button" class="resultados" onclick="window.location.href='login.html'">
+Ver resultados 🔐
+</button>
+
+</form>
+</div>
+
+<!-- 🧠 JAVASCRIPT (lógica del formulario) -->
+<script>
+
+// 📤 Captura el evento de envío del formulario
+document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault(); // Evita recargar la página
+
+    // 📥 Función para obtener la opción seleccionada
+    const get = (name) =>
+        document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+    // 📦 Construcción del objeto con respuestas
+    const data = {
+        bebida: get("bebida"),
+        frecuencia: get("frecuencia"),
+        momento: get("momento"),
+        edad: get("edad"),
+        gasto: get("gasto"),
+        motivo: get("motivo"),
+        area: get("area")
+    };
+
+    // 🚨 Validación de campos
+    if (!data.bebida || !data.frecuencia || !data.momento ||
+        !data.edad || !data.gasto || !data.motivo || !data.area) {
+        mostrarError("⚠️ Debes responder todas las preguntas");
+        return;
+    }
+
+    // 📡 Envío de datos al backend
+    await fetch("/guardar", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(data)
+    });
+
+    // 🔄 Reinicia formulario
+    document.getElementById("form").reset();
+
+    // ✅ Mensaje de éxito
+    mostrarExito("✅ Respuesta enviada correctamente");
+});
+
+// 🔴 MENSAJE DE ERROR
+function mostrarError(msg){
+    const toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.style.background = "#d50000";
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+// 🟢 MENSAJE DE ÉXITO
+function mostrarExito(msg){
+    const toast = document.getElementById("toast");
+    toast.innerText = msg;
+    toast.style.background = "#00c853";
+    toast.classList.add("show");
+
+    setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+</script>
+
+<!-- 🔔 ELEMENTO TOAST -->
+<div id="toast"></div>
+
+</body>
+</html>

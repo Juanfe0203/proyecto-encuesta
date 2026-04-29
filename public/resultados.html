@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Resultados</title>
+
+<!-- 🎨 ESTILOS CSS -->
+<style>
+
+/* 🌈 Fondo general con degradado */
+body {
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#6a11cb,#2575fc);
+}
+
+/* 📦 Contenedor principal */
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* 🧾 Título */
+h1 {
+    text-align:center;
+}
+
+/* 📊 Estilo de los gráficos */
+canvas {
+    display:block;
+    margin:40px auto;
+    max-width:600px;
+}
+
+/* 🔘 Botones */
+button {
+    display:block;
+    margin:15px auto;
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* 🔙 Botón volver */
+.volver {
+    background:#2575fc;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 📦 CONTENEDOR PRINCIPAL -->
+<div class="container">
+
+<h1>Resultados 📊</h1>
+
+<!-- 📊 CANVAS: gráfico de bebidas -->
+<canvas id="graficaBebida"></canvas>
+
+<!-- 📊 CANVAS: gráfico de frecuencia -->
+<canvas id="graficaFrecuencia"></canvas>
+
+<!-- 🔙 Botón para volver -->
+<button class="volver" onclick="volver()">Volver</button>
+
+</div>
+
+<!-- 📚 LIBRERÍA DE GRÁFICAS (Chart.js) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// 📥 FUNCIÓN PRINCIPAL: carga datos del backend
+async function cargar(){
+
+    // 🔗 Solicita datos al servidor
+    const res = await fetch("/respuestas");
+    const data = await res.json();
+
+    // 📊 Función para contar respuestas por categoría
+    const contar = (campo) => {
+        const count = {};
+
+        data.forEach(d => {
+            if(d[campo]){
+                count[d[campo]] = (count[d[campo]] || 0) + 1;
+            }
+        });
+
+        return count;
+    };
+
+    // 🥤 Conteo de bebidas
+    const bebidas = contar("bebida");
+
+    // ⏰ Conteo de frecuencia
+    const frecuencias = contar("frecuencia");
+
+    // 📊 GRÁFICO DE BARRAS (BEBIDAS)
+    new Chart(document.getElementById("graficaBebida"), {
+        type:"bar",
+        data:{
+            labels:Object.keys(bebidas),
+            datasets:[{
+                label:"Bebidas",
+                data:Object.values(bebidas)
+            }]
+        }
+    });
+
+    // 📊 GRÁFICO CIRCULAR (FRECUENCIA)
+    new Chart(document.getElementById("graficaFrecuencia"), {
+        type:"pie",
+        data:{
+            labels:Object.keys(frecuencias),
+            datasets:[{
+                data:Object.values(frecuencias)
+            }]
+        }
+    });
+}
+
+// 🔙 FUNCIÓN: volver a la página principal
+function volver(){
+    window.location.href = "index.html";
+}
+
+// 🚀 EJECUTA LA CARGA AUTOMÁTICAMENTE AL ABRIR LA PÁGINA
+cargar();
+
+</script>
+
+</body>
+</html>
